@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@theme inline {
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --color-ring: var(--ring);
+    --color-border: var(--border);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+}
+
+:root {
+    --deck-bg: #0b0814;
+    --deck-fg: #f7f2ff;
+    --deck-fg-2: #cbbfe6;
+    --deck-fg-3: #8f82b0;
+    --deck-fg-4: #5f5382;
+    /* Until Hello brings the app's. */
+    --deck-accent: #b57bff;
+    --deck-glow: #f08cff;
+    --glass-edge: rgba(230, 217, 255, 0.2);
+    --background: oklch(0.14 0.045 295);
+    --foreground: oklch(0.968 0.014 300);
+    --border: oklch(0.34 0.07 296);
+    --ring: oklch(0.72 0.19 303);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply min-h-svh bg-background text-foreground antialiased;
+    }
+
+    html {
+        @apply font-sans;
+    }
+}
+
+@layer utilities {
+    .remote-scrollbar-hidden {
+        scrollbar-width: none;
+    }
+
+    .remote-scrollbar-hidden::-webkit-scrollbar {
+        display: none;
+    }
+
+    .remote-range {
+        appearance: none;
+        background: rgba(230, 217, 255, 0.1);
+        border-radius: 999px;
+        height: 4px;
+        outline: none;
+        accent-color: var(--deck-accent);
+    }
+
+    .remote-range:focus-visible {
+        outline: 2px solid var(--deck-accent);
+        outline-offset: 6px;
+    }
+
+    .remote-range::-webkit-slider-thumb {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .remote-range::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .remote-glass-header {
+        background: linear-gradient(180deg, rgba(34, 22, 62, 0.62), rgba(14, 9, 28, 0.42));
+        border-color: rgba(230, 217, 255, 0.14);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.22),
+            inset 0 -1px 0 rgba(181, 123, 255, 0.12),
+            0 14px 34px rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(28px) saturate(190%) brightness(1.05);
+    }
+
+    .remote-glass-drawer {
+        background: linear-gradient(180deg, rgba(34, 22, 62, 0.6), rgba(14, 9, 28, 0.45));
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.22),
+            inset 0 -1px 0 rgba(181, 123, 255, 0.12),
+            0 30px 80px rgba(0, 0, 0, 0.46);
+        backdrop-filter: blur(40px) saturate(200%) brightness(1.05);
+    }
+
+    .remote-drawer-overlay {
+        background: rgba(8, 4, 20, 0.5);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
+
+    .remote-drawer-panel {
+        background: linear-gradient(180deg, rgba(34, 22, 62, 0.86), rgba(14, 9, 28, 0.78));
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.22),
+            inset 0 -1px 0 rgba(181, 123, 255, 0.12),
+            0 30px 80px rgba(0, 0, 0, 0.46);
+        -webkit-backdrop-filter: blur(26px) saturate(190%);
+        backdrop-filter: blur(26px) saturate(190%);
+        transform: translateZ(0);
+        contain: layout paint style;
+        backface-visibility: hidden;
+    }
+
+    .remote-drawer-panel[data-open="true"] {
+        will-change: transform;
+    }
+
+    .remote-drawer-panel[data-open="false"] {
+        will-change: auto;
+    }
+
+    @media (pointer: coarse) {
+        .remote-drawer-overlay {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
+        .remote-drawer-panel {
+            background: linear-gradient(180deg, rgba(30, 20, 56, 0.97), rgba(13, 9, 26, 0.95));
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                inset 0 -1px 0 rgba(181, 123, 255, 0.1),
+                0 18px 48px rgba(0, 0, 0, 0.4);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
+        .remote-drawer-panel .remote-glass-header,
+        .remote-drawer-panel .remote-glass-control {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
+        .remote-glass-header {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+
+        .remote-glass-control {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+    }
+
+    .remote-glass-control {
+        background: linear-gradient(180deg, rgba(230, 217, 255, 0.13), rgba(181, 123, 255, 0.05));
+        border-color: rgba(230, 217, 255, 0.2);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.2),
+            inset 0 -1px 0 rgba(181, 123, 255, 0.1),
+            0 8px 24px rgba(0, 0, 0, 0.12);
+        backdrop-filter: blur(22px) saturate(180%);
+    }
+}
+
+/* ---------- LSDTrain: liquid glass + motion ---------- */
+
+/* The ambient aurora behind everything: soft violet/pink light drifting slowly (a transform, so it stays on the GPU). */
+body {
+    background-color: var(--deck-bg);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(40% 32% at 18% 12%, rgba(139, 70, 255, 0.36), transparent 70%),
+        radial-gradient(36% 30% at 86% 34%, rgba(240, 140, 255, 0.24), transparent 70%),
+        radial-gradient(46% 36% at 42% 92%, rgba(88, 60, 255, 0.3), transparent 70%);
+    animation: aurora-drift 24s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+/* The header's edge slowly shifts between violet and pink, like light moving through liquid. */
+.remote-glass-header {
+    animation: edge-shift 8s ease-in-out infinite alternate;
+}
+
+.remote-glass-control {
+    transition:
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+@media (hover: hover) {
+    .remote-glass-control:hover {
+        border-color: rgba(240, 140, 255, 0.5);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.28),
+            0 10px 34px -8px rgba(168, 85, 247, 0.6);
+        transform: translateY(-1px);
+    }
+}
+
+.remote-glass-control:active {
+    transform: scale(0.97);
+}
+
+@layer base {
+    button,
+    [role="button"],
+    [role="switch"] {
+        transition:
+            transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+            background-color 0.3s ease,
+            border-color 0.3s ease,
+            box-shadow 0.3s ease,
+            opacity 0.3s ease;
+    }
+
+    button:active:not(:disabled),
+    [role="button"]:active {
+        transform: scale(0.96);
+    }
+
+    #app > * {
+        animation: rise-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    ::selection {
+        background: rgba(181, 123, 255, 0.45);
+    }
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+
+@keyframes aurora-drift {
+    from {
+        transform: translate3d(-3%, -2%, 0) scale(1) rotate(0deg);
+    }
+
+    to {
+        transform: translate3d(4%, 3%, 0) scale(1.12) rotate(6deg);
+    }
+}
+
+@keyframes edge-shift {
+    from {
+        border-color: rgba(181, 123, 255, 0.22);
+    }
+
+    to {
+        border-color: rgba(240, 140, 255, 0.4);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    .remote-glass-header,
+    #app > * {
+        animation: none;
+    }
+}
+
+@keyframes breathe {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
